@@ -25,10 +25,12 @@ Edit this file, then re-run `bake.py answers` to rewrite the affected answers.
 - In my own words on the site: I like building ML models and the systems that get them into the real world.
 - Recent industry work: data engineer intern at British Columbia Investment Management Corporation (BCI), where I
   shipped an MCP server that connects Claude to Unity Catalog.
-- Current work (from the site's "Currently" note): recoverability-aware world models for safe driving; Undercurrent,
-  commodity forecasting with Unilever Horizon3 Labs (the site and résumé write it "H3L Labs"; say "Horizon3 Labs"
-  aloud); teaching assistant for CSC207 at the University of Toronto.
-- The site lists ten projects, six of them ongoing.
+- Current work (from the site's "Currently" note): business-logic memory for text-to-SQL, tested on BIRD;
+  citation-grounded question answering over arXiv papers.
+- Finished in December 2026: recoverability-aware world models; Undercurrent, commodity forecasting with Unilever
+  Horizon3 Labs (the site writes it "H3L Labs"; say "Horizon3 Labs" aloud); teaching assistant for CSC207 at the
+  University of Toronto.
+- The site lists ten projects, four of them ongoing.
 
 ## Contact
 
@@ -56,7 +58,7 @@ In my own words (November 2026):
   Neural Networks, Deep Learning, Imitation Learning for Robotics, Computational Linguistics.
 - University of British Columbia, B.Sc. Computer Science and Statistics, September 2021 to May 2026. Sample
   coursework: Machine Learning, Relational Databases, Data Structures and Algorithms, Stochastic Processes.
-- Awards: Dean's List (2022 to 2026), Trek Excellence Scholarship (2022), J. Fred Muir Scholarship (2022).
+- Awards: Dean's Scholar (2021-22), Dean's List (2022-23 and 2023-24), Trek Excellence Scholarship (2022), J. Fred Muir Scholarship (2022).
 
 ## Skills (from the résumé)
 
@@ -96,14 +98,15 @@ In my own words (November 2026):
 
 ## Projects
 
-### Recoverability-Aware World Models (October 2026 to present, ongoing, University of Toronto) [page: §1.1]
+### Recoverability-Aware World Models (October to December 2026, University of Toronto course CSC2626) [page: §1.1]
 
-- Team: I am co-developing this (the résumé says "co-developing"), so say "we" for the work, not "I alone".
+- Team of four, so say "we" for the work, not "I alone". My part: the data pipeline, an earlier CARLA benchmark, and a
+  contribution to the driving policy. The world model itself is my teammates' work.
 - Problem: a prediction-only world model can call a driving scene "safe" after the point of no return.
-- Idea: an objective that keeps track of whether the car can still recover, then distil that into a driving policy.
-- Pipeline: mine unrecoverable scenes in headless CARLA; generate counterfactual variants with NVIDIA Cosmos; label
-  recovery; train a recoverability-aware world model; distil it into a DAgger-trained driving policy.
-- Stack: PyTorch, CARLA, NVIDIA Cosmos, imitation learning.
+- Idea: a model that keeps track of whether the car can still recover.
+- Pipeline: build and label scenes in CARLA; search for matched pairs on either side of the recoverable boundary; turn
+  about 30,000 simulation runs into one training dataset; teammates build the world model on it.
+- Stack: Python, CARLA, ScenarioRunner.
 - Not measured yet: there are no public results or code. Do not claim any.
 
 ### Talkback: Voice-Interactive Audiobooks (October 2026 to present) [page: §1.2, code: github.com/fredwang1012/talkback]
@@ -196,7 +199,7 @@ Semantic PDF Reader [page: §1.5, code: github.com/fredwang1012/semantic-pdf-rea
 - Not measured yet: its eval numbers are not published.
 - Stack: React, pdf.js, FastAPI, PyMuPDF.
 
-### Undercurrent: Commodity Forecasting with Unilever Horizon3 Labs (September 2026 to present) [page: §1.6]
+### Undercurrent: Commodity Forecasting with Unilever Horizon3 Labs (September to December 2026) [page: §1.6]
 
 - A team of four.
 - Question: does a time-series foundation model beat a domain model on commodity prices?

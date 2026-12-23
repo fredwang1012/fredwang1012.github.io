@@ -641,7 +641,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       </div>
       <div class="c-main">
         <h1>Frederick Wang</h1>
-        <p class="lede">I’m doing my master’s in Applied Computing (AI) at the University of Toronto. I like building ML models and the systems that get them into the real world. Right now I’m working on world models that can tell when a car can still recover, and on commodity forecasting with <em>Unilever’s H3L Labs</em>.</p>
+        <p class="lede">I’m doing my master’s in Applied Computing (AI) at the University of Toronto. I like building ML models and the systems that get them into the real world. This fall I worked on world models that can tell when a car can still recover, and on commodity forecasting with <em>Unilever’s H3L Labs</em>.</p>
         <p class="sub">Before this, I did Computer Science and Statistics at UBC and interned as a data engineer at British Columbia Investment Management, where I built an MCP server that connects Claude to Unity Catalog.</p>
         <p class="links">
           <a href="/resume.pdf" target="_blank" rel="noopener" data-liquid="snap">Résumé</a>
@@ -653,9 +653,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <aside class="c-side" aria-label="Currently, and ask me">
         <div class="note">
           <p class="kicker">Currently</p>
-          <p>Recoverability-aware world models for safe driving (CARLA, NVIDIA Cosmos).</p>
-          <p>Undercurrent: foundation-model commodity forecasting with Unilever H3L Labs.</p>
-          <p>TA for CSC207 at UofT.</p>
+          <p>Business-logic memory for text-to-SQL, tested on BIRD.</p>
+          <p>Citation-grounded question answering over arXiv papers.</p>
         </div>
         <div class="note av-ask">
           <p class="kicker">Ask me</p>
@@ -669,25 +668,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <div class="row section-head">
         <h2 class="kicker" id="work-h">§1 Selected work</h2>
         <div class="c-main"></div>
-        <p class="c-side side-text">Ten projects, six ongoing. Newest first.</p>
+        <p class="c-side side-text">Ten projects, four ongoing. Newest first.</p>
       </div>
 
       <!-- 1.1 World models -->
       <article class="row entry feature" aria-labelledby="p-wm">
         <div class="gutter">
           <p class="sec">1.1</p>
-          <p class="y">Oct 2026 –</p>
-          <p>ongoing</p>
-          <p>Autonomy · UofT</p>
+          <p class="y">Oct – Dec 2026</p>
+          <p>Autonomy · UofT CSC2626</p>
+          <p>team of four</p>
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-wm">Recoverability-Aware World Models</h2>
-          <p class="text">Prediction-only world models can call a scene “safe” after the point of no return. This objective keeps whether the car can still recover, then distils it into a driving policy.</p>
+          <p class="text">Prediction-only world models can call a scene “safe” after the point of no return. Our team of four studied whether a model can keep track of whether the car can still recover. I built the data pipeline and an earlier CARLA benchmark, and contributed to the driving policy; the world model itself is my teammates’ work.</p>
           <ol class="steps">
-            <li><span>01</span>Mine unrecoverable scenes in headless CARLA</li>
-            <li><span>02</span>Generate counterfactual variants with NVIDIA Cosmos</li>
-            <li><span>03</span>Train a recoverability-aware world model</li>
-            <li><span>04</span>Distil it into a DAgger-trained driving policy</li>
+            <li><span>01</span>Build and label recoverable and unrecoverable scenes in CARLA</li>
+            <li><span>02</span>Search for matched pairs on either side of the boundary</li>
+            <li><span>03</span>Turn about 30,000 simulation runs into one training dataset</li>
+            <li><span>04</span>Hand it to teammates, who built the world model</li>
           </ol>
         </div>
         <aside class="c-side" aria-label="Pipeline and stack">
@@ -695,12 +694,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
             <p class="kicker">Pipeline</p>
             <ul class="pipe">
               <li>CARLA scene mining</li>
-              <li>↓ Cosmos counterfactuals</li>
+              <li>↓ boundary search</li>
               <li>↓ recovery labels</li>
-              <li>↓ world model</li>
-              <li>↓ DAgger policy</li>
+              <li>↓ team dataset</li>
+              <li>↓ world model (teammates)</li>
             </ul>
-            <p class="stack">PyTorch · CARLA · NVIDIA Cosmos · imitation learning</p>
+            <p class="stack">Python · CARLA · ScenarioRunner</p>
           </div>
         </aside>
       </article>
@@ -779,8 +778,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <article class="row entry short" aria-labelledby="p-uc">
         <div class="gutter">
           <p class="sec">1.6</p>
-          <p class="y">2026 –</p>
-          <p>ongoing</p>
+          <p class="y">Sep – Dec 2026</p>
           <p>Forecasting</p>
           <p>with Unilever H3L Labs</p>
         </div>
@@ -949,7 +947,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
           <div class="note">
             <p class="kicker">Education</p>
             <p>M.Sc. Applied Computing (AI), University of Toronto.</p>
-            <p>B.Sc. Computer Science and Statistics, UBC. Dean’s List 2022–2026.</p>
+            <p>B.Sc. Computer Science and Statistics, UBC. Dean’s Scholar 2021–22, Dean’s List 2022–24.</p>
           </div>
         </aside>
       </div>
