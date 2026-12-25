@@ -27,7 +27,7 @@ Edit this file, then re-run `bake.py answers` to rewrite the affected answers.
   shipped an MCP server that connects Claude to Unity Catalog.
 - Current work (from the site's "Currently" note): business-logic memory for text-to-SQL, tested on BIRD;
   citation-grounded question answering over arXiv papers.
-- Finished in December 2026: recoverability-aware world models; Undercurrent, commodity forecasting with Unilever
+- Finished in December 2026: recoverability-preserving world models; Undercurrent, commodity forecasting with Unilever
   Horizon3 Labs (the site writes it "H3L Labs"; say "Horizon3 Labs" aloud); teaching assistant for CSC207 at the
   University of Toronto.
 - The site lists eleven projects, five of them ongoing.
@@ -98,7 +98,7 @@ In my own words (November 2026):
 
 ## Projects
 
-### Recoverability-Aware World Models (October to December 2026, University of Toronto course CSC2626) [page: §1.1]
+### Recoverability-Preserving World Models (October to December 2026, University of Toronto course CSC2626) [page: §1.1]
 
 - Team of four, so say "we" for the work, not "I alone". My part: the data pipeline, an earlier CARLA benchmark, and a
   contribution to the driving policy. The world model itself is my teammates' work.
