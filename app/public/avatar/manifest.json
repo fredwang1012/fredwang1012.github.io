@@ -553,7 +553,7 @@
         "logic",
         "memory"
       ],
-      "answer": "It's a text-to-SQL layer that retrieves business logic, not just schema, because a schema says what a column is called, not what it means. Metric definitions, join paths and verified examples live in a versioned store, and the model names the items it relied on. A first comparison has been run on a small local model, and the write-up with the numbers isn't out yet.",
+      "answer": "It's a text-to-SQL layer that retrieves business logic, not just schema, because a schema says what a column is called, not what it means. Metric definitions, join paths and verified examples live in a versioned store, and the model names the items it relied on.",
       "cues": [
         {
           "t": 0.0,
@@ -562,16 +562,12 @@
         {
           "t": 8.81,
           "text": "Metric definitions, join paths and verified examples live in a versioned store, and the model names the items it relied on."
-        },
-        {
-          "t": 16.66,
-          "text": "A first comparison has been run on a small local model, and the write-up with the numbers isn't out yet."
         }
       ],
       "file": "clips/text2sql.mp4",
       "poster": "clips/text2sql.jpg",
-      "duration": 23.3,
-      "bytes": 1131294,
+      "duration": 17.46,
+      "bytes": 848789,
       "sources": [
         {
           "label": "§1.3 text2sql-memory",
@@ -612,7 +608,7 @@
         "accuracy",
         "results"
       ],
-      "answer": "For BIRD, I split questions into seed and evaluation sets by a hash of their ID, so knowledge is only written from seed questions, and a test fails if any item cites an evaluation question. Baselines are schema-only and flat RAG, compared with paired bootstrap confidence intervals and a McNemar test. A first run on a small local model is done, and the numbers aren't published yet.",
+      "answer": "For BIRD, I split questions into seed and evaluation sets by a hash of their ID, so knowledge is only written from seed questions, and a test fails if any item cites an evaluation question. Baselines are schema-only and flat RAG, compared with paired bootstrap confidence intervals and a McNemar test.",
       "cues": [
         {
           "t": 0.0,
@@ -621,16 +617,12 @@
         {
           "t": 12.32,
           "text": "Baselines are schema-only and flat RAG, compared with paired bootstrap confidence intervals and a McNemar test."
-        },
-        {
-          "t": 19.55,
-          "text": "A first run on a small local model is done, and the numbers aren't published yet."
         }
       ],
       "file": "clips/text2sql-eval.mp4",
       "poster": "clips/text2sql-eval.jpg",
-      "duration": 24.83,
-      "bytes": 1212558,
+      "duration": 20.0,
+      "bytes": 978634,
       "sources": [
         {
           "label": "§1.3 text2sql-memory",
@@ -779,7 +771,7 @@
         "verify",
         "untrusted"
       ],
-      "answer": "In my arXiv Paper RAG project, the model must quote the passage it cites, and code checks that the quote appears there. A quote that isn't found gets flagged, as does a citation marker with no matching citation. Retrieved text is treated as untrusted, so the model is told not to follow instructions inside it. The honest limit: this proves the quote exists, not that the passage supports the claim.",
+      "answer": "In my arXiv Paper RAG project, the model must quote the passage it cites, and code checks that the quote appears there. A quote that isn't found gets flagged, as does a citation marker with no matching citation. Retrieved text is treated as untrusted, so the model is told not to follow instructions inside it.",
       "cues": [
         {
           "t": 0.0,
@@ -792,16 +784,12 @@
         {
           "t": 13.55,
           "text": "Retrieved text is treated as untrusted, so the model is told not to follow instructions inside it."
-        },
-        {
-          "t": 19.88,
-          "text": "The honest limit: this proves the quote exists, not that the passage supports the claim."
         }
       ],
       "file": "clips/citations-checked.mp4",
       "poster": "clips/citations-checked.jpg",
-      "duration": 25.56,
-      "bytes": 1239722,
+      "duration": 20.17,
+      "bytes": 977922,
       "sources": [
         {
           "label": "§1.4 arXiv Paper RAG",
@@ -838,7 +826,7 @@
         "highlight",
         "highlights"
       ],
-      "answer": "It's a PDF reader where you search by meaning instead of exact words: type a question, and it jumps to the page and highlights the passage, in one document or a whole library. PyMuPDF reads each line with its position, search combines BM25 with multilingual embeddings, and the viewer draws the hit over the page. Everything runs locally, and its evaluation numbers aren't published yet.",
+      "answer": "It's a PDF reader where you search by meaning instead of exact words: type a question, and it jumps to the page and highlights the passage, in one document or a whole library. PyMuPDF reads each line with its position, search combines BM25 with multilingual embeddings, and the viewer draws the hit over the page.",
       "cues": [
         {
           "t": 0.0,
@@ -847,16 +835,12 @@
         {
           "t": 11.29,
           "text": "PyMuPDF reads each line with its position, search combines BM25 with multilingual embeddings, and the viewer draws the hit over the page."
-        },
-        {
-          "t": 20.12,
-          "text": "Everything runs locally, and its evaluation numbers aren't published yet."
         }
       ],
       "file": "clips/pdf-reader.mp4",
       "poster": "clips/pdf-reader.jpg",
-      "duration": 24.83,
-      "bytes": 1245409,
+      "duration": 20.21,
+      "bytes": 1015969,
       "sources": [
         {
           "label": "§1.5 Semantic PDF Reader",
@@ -898,7 +882,7 @@
         "bm25",
         "embeddings"
       ],
-      "answer": "With labelled questions and rank-based metrics. On my arXiv Paper RAG, hybrid search with BM25 and embeddings found the right section in the top three for 94 percent of 32 questions, with a mean reciprocal rank of 0.79. The labels are a draft, so treat those as provisional. My Semantic PDF Reader tests a reranker, but those numbers aren't published yet.",
+      "answer": "With labelled questions and rank-based metrics. On my arXiv Paper RAG, hybrid search with BM25 and embeddings found the right section in the top three for 94 percent of 32 questions, with a mean reciprocal rank of 0.79. The labels are a draft, so treat those as provisional.",
       "cues": [
         {
           "t": 0.0,
@@ -911,16 +895,12 @@
         {
           "t": 15.38,
           "text": "The labels are a draft, so treat those as provisional."
-        },
-        {
-          "t": 19.19,
-          "text": "My Semantic PDF Reader tests a reranker, but those numbers aren't published yet."
         }
       ],
       "file": "clips/retrieval-eval.mp4",
       "poster": "clips/retrieval-eval.jpg",
-      "duration": 24.83,
-      "bytes": 1228253,
+      "duration": 19.67,
+      "bytes": 968278,
       "sources": [
         {
           "label": "§1.4 arXiv Paper RAG",
@@ -960,7 +940,7 @@
         "bayesian",
         "crps"
       ],
-      "answer": "Undercurrent is a commodity forecasting project with Unilever Horizon3 Labs, and we're a team of four. The question is whether a time-series foundation model beats a domain model on commodity prices, so we benchmark zero-shot Chronos-2 against a hierarchical Bayesian driver model. We also fuse both with Bayesian Predictive Synthesis and score leakage-safe probabilistic forecasts on CRPS and calibration. There's no public code or results to share.",
+      "answer": "Undercurrent is a commodity forecasting project with Unilever Horizon3 Labs, and we're a team of four. The question is whether a time-series foundation model beats a domain model on commodity prices, so we benchmark zero-shot Chronos-2 against a hierarchical Bayesian driver model. We also fuse both with Bayesian Predictive Synthesis and score leakage-safe probabilistic forecasts on CRPS and calibration.",
       "cues": [
         {
           "t": 0.0,
@@ -973,16 +953,12 @@
         {
           "t": 17.43,
           "text": "We also fuse both with Bayesian Predictive Synthesis and score leakage-safe probabilistic forecasts on CRPS and calibration."
-        },
-        {
-          "t": 25.14,
-          "text": "There's no public code or results to share."
         }
       ],
       "file": "clips/undercurrent.mp4",
       "poster": "clips/undercurrent.jpg",
-      "duration": 27.82,
-      "bytes": 1347121,
+      "duration": 25.0,
+      "bytes": 1227153,
       "sources": [
         {
           "label": "§1.6 Undercurrent",
@@ -2043,7 +2019,7 @@
   "version": 1,
   "voice": "cloned",
   "portrait": "/avatar/me.webp",
-  "total_bytes": 42359228,
+  "total_bytes": 40971616,
   "generated": "2026-11-13T16:46:49+00:00",
   "openers": [
     {

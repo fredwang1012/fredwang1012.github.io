@@ -131,7 +131,7 @@
     },
     "text2sql": {
       "question": "What is text2sql-memory?",
-      "answer": "It's a text-to-SQL layer that retrieves business logic, not just schema, because a schema says what a column is called, not what it means. Metric definitions, join paths and verified examples live in a versioned store, and the model names the items it relied on. A first comparison has been run on a small local model, and the write-up with the numbers isn't out yet.",
+      "answer": "It's a text-to-SQL layer that retrieves business logic, not just schema, because a schema says what a column is called, not what it means. Metric definitions, join paths and verified examples live in a versioned store, and the model names the items it relied on.",
       "source": "edited",
       "reviewed": true,
       "warnings": [],
@@ -139,7 +139,7 @@
     },
     "text2sql-eval": {
       "question": "How did you evaluate text-to-SQL without leaking answers?",
-      "answer": "For BIRD, I split questions into seed and evaluation sets by a hash of their ID, so knowledge is only written from seed questions, and a test fails if any item cites an evaluation question. Baselines are schema-only and flat RAG, compared with paired bootstrap confidence intervals and a McNemar test. A first run on a small local model is done, and the numbers aren't published yet.",
+      "answer": "For BIRD, I split questions into seed and evaluation sets by a hash of their ID, so knowledge is only written from seed questions, and a test fails if any item cites an evaluation question. Baselines are schema-only and flat RAG, compared with paired bootstrap confidence intervals and a McNemar test.",
       "source": "edited",
       "reviewed": true,
       "warnings": [],
@@ -167,7 +167,7 @@
     },
     "citations-checked": {
       "question": "How do you check that a citation is real?",
-      "answer": "In my arXiv Paper RAG project, the model must quote the passage it cites, and code checks that the quote appears there. A quote that isn't found gets flagged, as does a citation marker with no matching citation. Retrieved text is treated as untrusted, so the model is told not to follow instructions inside it. The honest limit: this proves the quote exists, not that the passage supports the claim.",
+      "answer": "In my arXiv Paper RAG project, the model must quote the passage it cites, and code checks that the quote appears there. A quote that isn't found gets flagged, as does a citation marker with no matching citation. Retrieved text is treated as untrusted, so the model is told not to follow instructions inside it.",
       "source": "model",
       "model": "claude-opus-5-5",
       "knowledge": "a2d8a67b3582aaa2",
@@ -177,7 +177,7 @@
     },
     "pdf-reader": {
       "question": "What is the semantic PDF reader?",
-      "answer": "It's a PDF reader where you search by meaning instead of exact words: type a question, and it jumps to the page and highlights the passage, in one document or a whole library. PyMuPDF reads each line with its position, search combines BM25 with multilingual embeddings, and the viewer draws the hit over the page. Everything runs locally, and its evaluation numbers aren't published yet.",
+      "answer": "It's a PDF reader where you search by meaning instead of exact words: type a question, and it jumps to the page and highlights the passage, in one document or a whole library. PyMuPDF reads each line with its position, search combines BM25 with multilingual embeddings, and the viewer draws the hit over the page.",
       "source": "model",
       "model": "claude-opus-5-5",
       "knowledge": "a2d8a67b3582aaa2",
@@ -187,7 +187,7 @@
     },
     "retrieval-eval": {
       "question": "How do you evaluate retrieval quality?",
-      "answer": "With labelled questions and rank-based metrics. On my arXiv Paper RAG, hybrid search with BM25 and embeddings found the right section in the top three for 94 percent of 32 questions, with a mean reciprocal rank of 0.79. The labels are a draft, so treat those as provisional. My Semantic PDF Reader tests a reranker, but those numbers aren't published yet.",
+      "answer": "With labelled questions and rank-based metrics. On my arXiv Paper RAG, hybrid search with BM25 and embeddings found the right section in the top three for 94 percent of 32 questions, with a mean reciprocal rank of 0.79. The labels are a draft, so treat those as provisional.",
       "source": "edited",
       "reviewed": true,
       "warnings": [],
@@ -195,7 +195,7 @@
     },
     "undercurrent": {
       "question": "What is Undercurrent?",
-      "answer": "Undercurrent is a commodity forecasting project with Unilever Horizon3 Labs, and we're a team of four. The question is whether a time-series foundation model beats a domain model on commodity prices, so we benchmark zero-shot Chronos-2 against a hierarchical Bayesian driver model. We also fuse both with Bayesian Predictive Synthesis and score leakage-safe probabilistic forecasts on CRPS and calibration. There's no public code or results to share.",
+      "answer": "Undercurrent is a commodity forecasting project with Unilever Horizon3 Labs, and we're a team of four. The question is whether a time-series foundation model beats a domain model on commodity prices, so we benchmark zero-shot Chronos-2 against a hierarchical Bayesian driver model. We also fuse both with Bayesian Predictive Synthesis and score leakage-safe probabilistic forecasts on CRPS and calibration.",
       "source": "model",
       "model": "claude-opus-5-5",
       "knowledge": "a2d8a67b3582aaa2",
