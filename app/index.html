@@ -17,14 +17,17 @@
     <meta property="og:url" content="https://fredwang1012.github.io/" />
     <meta property="og:title" content="Frederick Wang - ML & Data Engineer" />
     <meta property="og:description" content="M.Sc. Applied Computing (AI) student at the University of Toronto, working on machine learning and data engineering." />
-    <meta property="og:image" content="https://fredwang1012.github.io/frederick.jpg" />
+    <meta property="og:image" content="https://fredwang1012.github.io/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Frederick Wang, M.Sc. Applied Computing (AI), University of Toronto" />
     
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://fredwang1012.github.io/" />
-    <meta property="twitter:title" content="Frederick Wang - ML & Data Engineer" />
-    <meta property="twitter:description" content="M.Sc. Applied Computing (AI) student at the University of Toronto, working on machine learning and data engineering." />
-    <meta property="twitter:image" content="https://fredwang1012.github.io/frederick.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://fredwang1012.github.io/" />
+    <meta name="twitter:title" content="Frederick Wang - ML & Data Engineer" />
+    <meta name="twitter:description" content="M.Sc. Applied Computing (AI) student at the University of Toronto, working on machine learning and data engineering." />
+    <meta name="twitter:image" content="https://fredwang1012.github.io/share.jpg" />
     
     <!-- Additional SEO -->
     <link rel="canonical" href="https://fredwang1012.github.io/" />
@@ -321,7 +324,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 .nav .sep{width:1px;height:18px;background:var(--glass-edge);margin-inline:4px}
 .nav .tool{position:relative;width:36px;height:36px;padding:0;display:grid;place-items:center}
 .nav .tool svg{width:17px;height:17px}
-.nav .theme{margin-left:2px}
+.nav .theme{margin-left:2px;flex:none}
+.skip{position:fixed;z-index:60;top:8px;left:8px;padding:10px 16px;border-radius:999px;background:var(--paper);color:var(--link);font:500 14px/1 var(--sans);box-shadow:0 0 0 1px var(--link);transform:translateY(-200%)}
+.skip:focus{transform:none}
 .nav .cursor-toggle[aria-checked="false"]{opacity:.55}
 .nav .cursor-toggle[aria-checked="false"]::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:1.6px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
 @media (hover: none), (pointer: coarse){.nav .cursor-toggle{display:none}}
@@ -379,6 +384,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 
 /* ---------- sections ---------- */
 .section{border-top:1px solid var(--rule-strong);padding-top:20px;scroll-margin-top:96px}
+.entry h2{scroll-margin-top:96px}   /* the avatar links straight to a project; its title must clear the bar */
 .section + .section{margin-top:112px}
 .section-head{margin-bottom:56px;align-items:baseline}
 
@@ -563,6 +569,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 @media (max-width: 370px){
   .nav a,.nav button{padding:10px 8px;font-size:13px}
 }
+@media (max-width: 340px){
+  .nav{max-width:calc(100% - 16px)}
+  .nav a{padding:10px 6px}
+}
 /* tablets and landscape phones (761-1000px): three columns left the text column ~360px and squeezed the notes, so keep
    the date gutter and let each note follow its paragraph in the main column, as on phones */
 @media (min-width: 761px) and (max-width: 1000px){
@@ -605,6 +615,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
     </script>
   </head>
   <body>
+<a class="skip" href="#top">Skip to content</a>
 <div class="field" aria-hidden="true">
   <div class="f1" data-field="0.06"><span></span></div>
   <div class="f2" data-field="-0.05"><span></span></div>
@@ -668,7 +679,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <div class="row section-head">
         <h2 class="kicker" id="work-h">§1 Selected work</h2>
         <div class="c-main"></div>
-        <p class="c-side side-text">Ten projects, four ongoing. Newest first.</p>
+        <p class="c-side side-text">Eleven projects, five ongoing. Newest first.</p>
       </div>
 
       <!-- 1.1 World models -->
@@ -710,6 +721,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
           <p class="sec">1.2</p>
           <p class="y">Oct 2026 –</p>
           <p>ongoing</p>
+          <p>team of three</p>
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-tb">Talkback</h2>
@@ -723,6 +735,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
             <p>Every line voiced with one of 20 emotions, from whispers to shouts</p>
             <p>Ask out loud, hands-free; interrupt a character mid-answer</p>
             <p>Lip-synced faces for every voice</p>
+            <p>Upload your own novel or textbook</p>
             <p>Clone a voice from a recording</p>
             <p>Never spoils anything past your page</p>
           </div>
@@ -738,7 +751,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-t2s">text2sql-memory</h2>
-          <p class="text">Text-to-SQL that retrieves business logic, not just schema: glossary terms, metric definitions and join paths, tested against a schema-only baseline on BIRD.</p>
+          <p class="text">Text-to-SQL that retrieves business logic, not just schema: glossary terms, metric definitions and join paths. User corrections become draft rules, which are promoted only after good answers rely on them. Tested on BIRD against the schema alone, the data dictionary and worked examples.</p>
           <p class="go"><a href="https://github.com/fredwang1012/text2sql-memory" target="_blank" rel="noopener" data-liquid="snap">Code on GitHub ↗</a></p>
         </div>
         <aside class="c-side side-text"><p class="stack-side">Python · Claude API · BM25 + embeddings</p></aside>
@@ -753,7 +766,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-rag">arXiv Paper RAG</h2>
-          <p class="text">Answers about a reading list of papers, every claim cited to the exact paper and section, and every quote checked against the passage it came from.</p>
+          <p class="text">Answers questions about arXiv papers, with every claim cited to the exact paper and section. Each quote is checked against the passage it came from, and a second model call grades whether that passage supports the claim. The model runs its own follow-up searches, and any arXiv paper can be added.</p>
           <p class="go"><a href="https://github.com/fredwang1012/arxiv-paper-rag" target="_blank" rel="noopener" data-liquid="snap">Code on GitHub ↗</a></p>
         </div>
         <aside class="c-side side-text"><p>Python · Claude API · FastAPI · LaTeX parsing</p></aside>
@@ -768,7 +781,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-pdf">Semantic PDF Reader</h2>
-          <p class="text">Search a PDF by meaning. It jumps to the page and highlights the passage, in one document or a whole library, and nothing leaves your machine.</p>
+          <p class="text">Search a PDF by meaning, even in another language. It jumps to the page and highlights the passage, in one document or a whole library, and nothing leaves your machine.</p>
           <p class="go"><a href="https://github.com/fredwang1012/semantic-pdf-reader" target="_blank" rel="noopener" data-liquid="snap">Code on GitHub ↗</a></p>
         </div>
         <aside class="c-side side-text"><p>React · pdf.js · FastAPI · PyMuPDF</p></aside>
@@ -781,10 +794,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
           <p class="y">Sep – Dec 2026</p>
           <p>Forecasting</p>
           <p>with Unilever H3L Labs</p>
+          <p>team of four</p>
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-uc">Undercurrent</h2>
-          <p class="text">Does a time-series foundation model beat a domain model on commodity prices? Chronos-2 with covariates against a hierarchical Bayesian driver model, combined by Bayesian Predictive Synthesis and scored on CRPS and calibration.</p>
+          <p class="text">Can outside signals such as oil prices and exchange rates help forecast palm oil? We gave them straight to Chronos-2, a time-series foundation model, and also to a separate Bayesian driver model combined with it. Neither reliably beat a no-change forecast. A small regression of our own cut the error (CRPS) by about 3% at 1 to 4 weeks, which still needs confirming on new data.</p>
+          <p class="go"><a href="https://github.com/fredwang1012/undercurrent" target="_blank" rel="noopener" data-liquid="snap">Code and reports ↗</a></p>
         </div>
         <aside class="c-side side-text"><p>Python · Chronos-2 · Bayesian modelling</p></aside>
       </article>
@@ -793,14 +808,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <article class="row entry" aria-labelledby="p-ps">
         <div class="gutter">
           <p class="sec">1.7</p>
-          <p class="y">Apr 2026</p>
+          <p class="y">Jan – Apr 2026</p>
           <p>UBC CPSC 440</p>
           <p>with Jerry Gai</p>
         </div>
         <div class="c-main lift body" data-liquid="lift">
           <h2 id="p-ps">Unsupervised Patient Stratification</h2>
           <p class="text">Routine Chinese health checkups mix structured labs with free-text organ reports. A VAE compresses 18,572 sparse features into a 32-dimensional latent space; K-Means on that space recovers seven clinical phenotypes, including sensorineural hearing loss, liver fibrosis and hypothyroidism, with no labels at all.</p>
-          <p class="go"><a href="https://github.com/fredwang1012/patient-stratification" target="_blank" rel="noopener" data-liquid="snap">Code and report ↗</a></p>
         </div>
         <aside class="c-side" aria-label="Pipeline">
           <div class="note">
@@ -827,8 +841,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <div class="row">
         <p class="kicker muted">Also</p>
         <ul class="also c-main">
-          <li><span class="yr">2024</span><span class="t"><a href="https://github.com/fredwang1012/greenlife" target="_blank" rel="noopener" data-liquid="snap">GreenLife</a> — RAG on AWS Bedrock over Canadian sustainability incentives, 1st place</span></li>
-          <li><span class="yr">2025</span><span class="t"><a href="https://github.com/fredwang1012/great_expectations/tree/fredwang1012" target="_blank" rel="noopener" data-liquid="snap">Great Expectations</a> — SQL Server support, open source</span></li>
+          <li><span class="yr">2026</span><span class="t"><a href="https://github.com/fredwang1012/youtube-playlist-sorter" target="_blank" rel="noopener" data-liquid="snap">youtube-playlist-sorter</a> — a flow chart of channels and filters that files new videos into the right playlist, ongoing</span></li>
+          <li><span class="yr">2025</span><span class="t"><a href="https://github.com/fredwang1012/great_expectations/tree/fredwang1012" target="_blank" rel="noopener" data-liquid="snap">Great Expectations</a> — SQL Server support for the open-source data-validation library</span></li>
+          <li><span class="yr">2024</span><span class="t"><a href="https://github.com/fredwang1012/greenlife" target="_blank" rel="noopener" data-liquid="snap">GreenLife</a> — RAG on AWS Bedrock over Canadian sustainability incentives, 1st place at the AWS x UBC CIC Generative AI Hackathon</span></li>
           <li><span class="yr">2024</span><span class="t"><a href="https://github.com/fredwang1012/wealthcomplex" target="_blank" rel="noopener" data-liquid="snap">WealthComplex</a> — investment-management platform</span></li>
         </ul>
         <div></div>
@@ -843,10 +858,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       </div>
 
       <div class="row role">
-        <p class="gutter">Sep 2026 – now</p>
+        <p class="gutter">Sep – Dec 2026</p>
         <div class="c-main lift" data-liquid="lift">
           <h3>Teaching Assistant, <i>University of Toronto</i></h3>
-          <p>CSC207 tutorials and labs on Java, object-oriented design and Git-based teamwork.</p>
+          <p>Led weekly CSC207 tutorials on Java, object-oriented design and Git. Next up is CSC343 (databases), in Winter 2027.</p>
         </div>
         <div></div>
       </div>
@@ -854,24 +869,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
         <p class="gutter">May – Dec 2025</p>
         <div class="c-main lift" data-liquid="lift">
           <h3>Data Engineer Intern, <i>British Columbia Investment Management</i></h3>
-          <p>Won the internal hackathon with a schedule-optimization algorithm and led it to production. Shipped an MCP server on Databricks Apps connecting Claude to Unity Catalog, and a RAG knowledge base over unstructured data.</p>
+          <p>Built an MCP server on Databricks Apps that connects Claude to company data in Unity Catalog, with OAuth sign-in and each user’s existing permissions, and deployed it to production. Designed the algorithm for a crew-scheduling optimizer that grew out of a winning hackathon entry and is deployed at a portfolio company. Also built a proof-of-concept RAG knowledge base.</p>
         </div>
         <aside class="c-side" aria-label="Results at BCI">
           <div class="note">
             <p class="kicker">Schedule optimizer</p>
             <div class="num"><b>1st</b><span>place in BCI’s internal hackathon</span></div>
-            <div class="num"><b>+25%</b><span>scheduling efficiency</span></div>
-            <div class="num"><b>$20M</b><span>projected enterprise value for a portfolio company, after I led it to production</span></div>
-            <p class="kicker kicker-gap">MCP server</p>
-            <div class="num"><b>−50%</b><span>company-wide ad hoc analysis time, with Claude querying Unity Catalog directly</span></div>
+            <p class="kicker kicker-gap">RAG proof of concept</p>
+            <div class="num"><b>100+</b><span>internal documents, with hybrid search and reranking</span></div>
           </div>
         </aside>
       </div>
       <div class="row role">
-        <p class="gutter">Sep 2024 – Apr 2026</p>
+        <p class="gutter">Sep 2024 – Apr 2025,<br>Jan – Apr 2026</p>
         <div class="c-main lift" data-liquid="lift">
           <h3>Teaching Assistant, <i>UBC Computer Science &amp; Statistics</i></h3>
-          <p>Led ML tutorials in R, mentored 100+ students, and co-facilitated 400-level database lectures.</p>
+          <p>Led weekly R tutorials on regression and classification, mentored 100+ students, and supported CPSC 404 (databases).</p>
         </div>
         <div></div>
       </div>
@@ -879,7 +892,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
         <p class="gutter">Jan – Aug 2024</p>
         <div class="c-main lift" data-liquid="lift">
           <h3>Data Analyst Intern, <i>Providence Research</i></h3>
-          <p>Built supervised models in R predicting ankle-surgery outcomes from patient risk factors, and cohort analyses that helped surgeons choose between procedures. Also swapped hand-rebuilt R reports for interactive Power BI dashboards.</p>
+          <p>Built R reporting pipelines for a multi-site ankle-arthritis registry, comparing outcomes by procedure and implant. Managed and validated REDCap databases across five or more orthopaedic studies.</p>
         </div>
         <div></div>
       </div>
@@ -1048,7 +1061,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 <li><span class="ref">[18]</span><span><cite>Meditations</cite> <span class="au">Marcus Aurelius</span></span></li>
 <li><span class="ref">[19]</span><span><cite>Flatland: A Romance of Many Dimensions</cite> <span class="au">Edwin A. Abbott</span></span></li>
 <li><span class="ref">[20]</span><span><cite>Faust</cite> <span class="au">Johann Wolfgang von Goethe</span></span></li>
-<li><span class="ref">[21]</span><span><cite>Dune series</cite> <span class="au">Frank Herbert</span></span></li>
+<li><span class="ref">[21]</span><span>The rest of the <cite>Dune</cite> series <span class="au">Frank Herbert</span></span></li>
 <li><span class="ref">[22]</span><span><cite>The Iliad</cite> <span class="au">Homer</span></span></li>
 <li><span class="ref">[23]</span><span><cite>The Metamorphosis</cite> <span class="au">Franz Kafka</span></span></li>
 <li><span class="ref">[24]</span><span><cite>A Song of Ice and Fire</cite> <span class="au">George R.R. Martin</span></span></li>
@@ -1785,12 +1798,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 <style id="rv-theme">#rv{--rv-font:var(--sans);--rv-tfont:var(--serif);--rv-tsize:18px;--rv-tweight:600;--rv-radius:16px;--rv-bradius:999px;--rv-bh:38px;--rv-pradius:3px;--rv-sheet:color-mix(in srgb,var(--paper) 84%,transparent);--rv-ink:var(--ink);--rv-sub:var(--muted);--rv-edge:var(--glass-edge);--rv-hi:var(--glass-hi);--rv-btn:var(--glass-strong);--rv-btn-hover:var(--glass);--rv-accent:var(--link);--rv-accent-ink:var(--paper);--rv-well:color-mix(in srgb,var(--ink) 5%,transparent);--rv-shadow:var(--glass-shadow)}#rv .rv-sheet{background:var(--rv-sheet)}</style>
 <script>/*! Resume viewer
  * Opens résumé links (any a[href$="resume.pdf"]) in an in-page sheet instead of a new tab.
- * Pages are drawn with pdf.js, loaded from cdnjs only when the viewer is first needed.
+ * Pages are drawn with pdf.js, which the site ships itself (see loadPdfjs below), loaded only when the viewer is first needed.
  * Cmd/Ctrl/Shift/middle-click keep the browser's normal behaviour.
  */
 (function () {
   "use strict";
-  var doc = document, PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  var doc = document;
   var css = [
     ":where(:root){--rv-scrim:rgba(18,22,32,.32);--rv-sheet:rgba(250,250,252,.78);--rv-ink:#1c1c1e;--rv-sub:#5b5e66;--rv-edge:rgba(0,0,0,.08);--rv-hi:rgba(255,255,255,.85);--rv-btn:rgba(255,255,255,.7);--rv-btn-hover:rgba(255,255,255,.95);--rv-accent:#1d5fd1;--rv-accent-ink:#fff;--rv-well:rgba(120,126,140,.12);--rv-shadow:0 30px 80px -20px rgba(10,16,32,.45),0 2px 6px rgba(10,16,32,.12);--rv-solid:#f4f5f7}",
     "@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])){--rv-scrim:rgba(0,0,0,.5);--rv-sheet:rgba(28,30,36,.78);--rv-ink:#f2f2f5;--rv-sub:#a3a7b1;--rv-edge:rgba(255,255,255,.1);--rv-hi:rgba(255,255,255,.12);--rv-btn:rgba(255,255,255,.08);--rv-btn-hover:rgba(255,255,255,.16);--rv-accent:#7fb0ff;--rv-accent-ink:#0b1424;--rv-well:rgba(0,0,0,.25);--rv-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.4);--rv-solid:#16181d}}",
@@ -1886,13 +1899,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 
   function loadLib() {
     if (libP) return libP;
-    libP = new Promise(function (res, rej) {
-      if (window.pdfjsLib) return res(window.pdfjsLib);
-      var s = doc.createElement("script"); s.src = PDFJS + "pdf.min.js"; s.async = true;
-      s.onload = function () { var L = window.pdfjsLib; if (!L) return rej(new Error("pdf.js")); L.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; res(L); };
-      s.onerror = function () { libP = null; rej(new Error("pdf.js")); };
-      doc.head.appendChild(s);
-    });
+    if (!window.loadPdfjs) return Promise.reject(new Error("pdf.js"));   // the page is still loading: a later click tries again
+    libP = window.loadPdfjs();
+    libP.catch(function () { libP = null; });
     return libP;
   }
 
@@ -1943,7 +1952,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
             c.style.width = width + "px";
             c.setAttribute("role", "img"); c.setAttribute("aria-label", "Résumé page " + n + " of " + pdf.numPages);
             canvases.push(c);
-            return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+            return page.render({ canvas: c, viewport: vp }).promise;
           });
         });
       })(n);
@@ -2022,6 +2031,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
   window.ResumeViewer = { open: open, close: close, isResume: isResume, href: realHref, wire: wire };
 })();
 /*! end resume viewer */
+</script>
+<script type="module">
+  // Vite bundles pdf.js from package.json, so the résumé viewer needs no third-party host. The legacy build is the one
+  // that still runs in older Safari.
+  import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
+  window.loadPdfjs = () => import("pdfjs-dist/legacy/build/pdf.min.mjs").then((lib) => {
+    lib.GlobalWorkerOptions.workerSrc = workerUrl;
+    return lib;
+  });
 </script>
 <script>/*! Avatar launcher
  * Buttons marked data-avatar-open open "an AI version of me": a sheet of recorded video answers.

@@ -1,4 +1,4 @@
-// Run: node --test live/test
+// Run: node --test "live/test/*.test.mjs"
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { RATE, allowedOrigin, base64, cleanQuestion, concat, quietCut, unbase64, userTurn, wav } from "../src/lib.js";

@@ -10,7 +10,7 @@ cloned voice only ever says what the model answered under `src/rules.md`.
 ## Files
 
 - `src/index.js` the Worker: the session, the limits, the calls to Boson
-- `src/lib.js` pure helpers, tested by `node --test live/test`
+- `src/lib.js` pure helpers, tested, like the session, by `node --test "live/test/*.test.mjs"` from the repo root
 - `src/rules.md` how the model must answer; the facts come from `tools/avatar/knowledge.md`
 
 ## Run it locally
