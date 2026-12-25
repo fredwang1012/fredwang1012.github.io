@@ -74,13 +74,13 @@ In my own words (November 2026):
 
 ### Data Engineer Intern, British Columbia Investment Management Corporation (BCI), May 2025 to December 2025
 
-- Built and deployed to production an MCP server on Databricks Apps that connects Claude to company data in Unity
-  Catalog, with OAuth sign-in and each user's existing permissions.
+- Shipped a production MCP server on Databricks Apps that gives 500+ employees Claude access to Unity Catalog under
+  their existing data-governance permissions. It cut ad hoc analysis time by about 50%.
+- Won 1st place in an internal hackathon with a scheduling optimizer (greedy routing with 2-opt local search) that
+  improved schedule efficiency by 30%. I then led its production deployment at a portfolio company, where it is
+  projected to unlock $20M in value. (Résumés before December 23, 2026 said 25%; the current figure is 30%.)
 - Built a proof-of-concept RAG knowledge base over 100+ internal documents, with hybrid search and reranking.
-- Designed the algorithm for a crew-scheduling optimizer (greedy routing with 2-opt local search). It grew out of a
-  winning internal hackathon entry, is deployed at a portfolio company, and cut travel time against manual schedules.
-  Give no percentage or dollar figure for it: the current résumé has none.
-- Extended the Great Expectations data-validation library to support SQL Server, and fixed Databricks failures.
+- Extended Great Expectations to support SQL Server and fixed Databricks failures, enabling automated data checks.
 
 ### Teaching Assistant, University of Toronto (CSC207) and UBC (Computer Science and Statistics), September 2024 to December 2026
 
@@ -91,8 +91,10 @@ In my own words (November 2026):
 
 ### Data Analyst Intern, Providence Research, January 2024 to August 2024
 
-- Built R reporting pipelines for a multi-site ankle-arthritis registry, comparing outcomes by procedure and implant.
-- Managed and validated REDCap databases across five or more concurrent orthopaedic studies.
+- Built R reporting pipelines for a multi-site ankle-arthritis registry, comparing longitudinal outcomes across
+  procedure types and implant generations for surgeons and sponsors.
+- Replaced manually regenerated R reports with interactive Power BI dashboards, and maintained research databases.
+- Managed and validated REDCap databases across five or more concurrent orthopaedic studies (on the CV).
 
 ## Projects
 
