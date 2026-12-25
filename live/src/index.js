@@ -25,6 +25,8 @@ const HEARS_PER_SESSION = 40;
 const OPENING_MS = 2500;
 const MIN_REST_MS = 1500;           // a tail shorter than this is not worth a second render
 const SESSION_MS = 10 * 60 * 1000;  // a connection is closed after this long
+const CONNECT_MS = 10000;           // to open the voice session
+const RENDER_MS = 150000;           // one whole lip-sync video: 45 s of speech renders in 90 s at the slowest measured
 const MAX_STORED_VIDEO = 20 * 1024 * 1024;        // one answer; a KV value may be 25 MB
 const MAX_STORE_BYTES = 850 * 1024 * 1024;        // all answers together; the free plan stores 1 GB
 const MAX_FILL_BYTES = 600 * 1024 * 1024;
@@ -53,7 +55,7 @@ const int = (v, fallback) => { const n = parseInt(v, 10); return Number.isFinite
 
 async function visitorKey(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "local";
-  const data = new TextEncoder().encode(`${env.VISITOR_SALT || "dev"}|${ip}`);
+  const data = new TextEncoder().encode(`${env.VISITOR_SALT || ""}|${ip}`);
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));  // the address itself is never stored
   return "v:" + today() + ":" + base64(hash.subarray(0, 12));
 }
@@ -64,18 +66,38 @@ async function secondsLeft(env) {
   return dailySeconds(env, today()) - used;
 }
 
-async function addSeconds(env, seconds) {
+/**
+ * Take `seconds` out of the day's allowance before they are spent. False when they do not fit, or when the counter
+ * cannot be read or written: an answer that cannot be counted is not given, or the limit would stop working on the
+ * day the free plan's KV writes run out. KV has no atomic add, so questions in the same instant can still slip past
+ * together; Boson's prepaid balance is the hard ceiling.
+ */
+async function reserveSeconds(env, seconds) {
   const key = "s:" + today();
   try {
-    const used = int(await env.USAGE.get(key), 0);  // read then write: two answers at once can undercount by one answer
+    const used = int(await env.USAGE.get(key), 0);
+    if (used >= dailySeconds(env, today())) return false;
     await env.USAGE.put(key, String(used + Math.ceil(seconds)), { expirationTtl: 3 * 86400 });
-  } catch (_) { /* over the day's KV writes: the answer was given, it just goes uncounted */ }
+    return true;
+  } catch (_) { return false; }
 }
 
+/** Give back what a reservation did not use. If that fails, the day is simply counted as fuller than it was. */
+async function returnSeconds(env, seconds) {
+  const key = "s:" + today();
+  try {
+    const used = int(await env.USAGE.get(key), 0);
+    await env.USAGE.put(key, String(Math.max(0, used - Math.floor(seconds))), { expirationTtl: 3 * 86400 });
+  } catch (_) { /* over-counted, never under */ }
+}
+
+/** This visitor's questions today, this one included. Infinity when it cannot be counted, so the limit applies. */
 async function countAsk(env, key) {
-  const n = int(await env.USAGE.get(key), 0) + 1;
-  try { await env.USAGE.put(key, String(n), { expirationTtl: 2 * 86400 }); } catch (_) { /* uncounted, as above */ }
-  return n;
+  try {
+    const n = int(await env.USAGE.get(key), 0) + 1;
+    await env.USAGE.put(key, String(n), { expirationTtl: 2 * 86400 });
+    return n;
+  } catch (_) { return Infinity; }
 }
 
 // ---------------------------------------------------------------- the answer store
@@ -179,11 +201,12 @@ export default {
     if (url.pathname !== "/talk") return new Response("Not found", { status: 404 });
     if (request.headers.get("Upgrade") !== "websocket") return new Response("Expected a WebSocket", { status: 426 });
     if (!allowedOrigin(origin, env)) return new Response("Forbidden", { status: 403 });
-    if (generates(env) && (!env.BOSON_API_KEY || !env.BOSON_VOICE)) return new Response("Not configured", { status: 503 });
+    // without its secret salt a visitor's key could be worked back to an address, so live answers need all three
+    if (generates(env) && (!env.BOSON_API_KEY || !env.BOSON_VOICE || !(env.VISITOR_SALT || env.ALLOW_LOCALHOST === "1"))) return new Response("Not configured", { status: 503 });
 
     const pair = new WebSocketPair(), client = pair[0], server = pair[1];
-    server.accept();
     try { server.binaryType = "arraybuffer"; } catch (_) { /* older runtimes: parts arrive as Blobs, read below */ }
+    server.accept();
     ctx.waitUntil(session(server, request, env));
     return new Response(null, { status: 101, webSocket: client });
   },
@@ -244,7 +267,7 @@ async function session(socket, request, env) {
     if (msg && msg.type === "hear") { startHear(msg); return; }
     if (msg && msg.type === "hear_end") { endHear().catch(() => { hearing = null; send({ type: "heard", ok: false, why: "failed" }); }); return; }
     if (!msg || msg.type !== "ask") return;   // a question is the only other thing a visitor can send
-    handle(msg).catch(() => { busy = false; send({ type: "error", code: "failed", message: "Something went wrong on my side. Try again." }); });
+    handle(msg).catch(() => { send({ type: "error", code: "failed", message: "Something went wrong on my side. Try again." }); });
   });
   send({ type: "ready" });
 
@@ -284,12 +307,18 @@ async function session(socket, request, env) {
     if (!question) return send({ type: "error", code: "bad_question", message: "Ask one question, up to 300 characters." });
     if (busy) return send({ type: "error", code: "busy", message: "I'm still answering the last one." });
     if (!filling && generates(env) && Date.now() - last < MIN_GAP_MS) return send({ type: "error", code: "too_fast", message: "One moment, then ask again." });   // looking an answer up costs nothing, so needs no pause
+    // taken here, before anything is awaited: two questions sent back to back used to pass the check above together
+    busy = true;
+    try { await answer(question, !!msg.fresh); } finally { busy = false; last = Date.now(); }
+  }
+
+  async function answer(question, fresh) {
     const t0 = Date.now();
     // an answer already on the shelf: no model, no render, no cost, so it does not count against any limit
     const alone = standsAlone(question), key = alone ? await answerKey(question, env) : null;
     // a visitor is served a kept answer only if those very words have been approved; the owner filling the store
     // is given whatever is there
-    const inStore = key && !(filling && msg.fresh) ? await storedAnswer(env, key) : null;
+    const inStore = key && !(filling && fresh) ? await storedAnswer(env, key) : null;
     const kept = inStore && !inStore.failed && (filling || await approved(env, key, inStore.text)) ? inStore : null;
     const always = !filling && env.LIVE_FOR_VISITORS === "always";
     if (kept && !always) return serveKept(kept);
@@ -300,11 +329,11 @@ async function session(socket, request, env) {
     if (!filling) {
       let over = null;
       if (++asks > int(env.ASKS_PER_SESSION, 12)) over = "That's all the live answers for this session.";
-      else if ((await secondsLeft(env)) <= 0) over = "The live answers are used up for today.";
       else if ((await countAsk(env, visitor)) > int(env.DAILY_ASKS_PER_VISITOR, 25)) over = "That's all the live answers for today.";
+      else if (!(await reserveSeconds(env, MAX_SPEECH_S))) over = "The live answers are used up for today.";
       if (over) return kept ? serveKept(kept) : send({ type: "limit", message: over });
     }
-    busy = true; last = Date.now();
+    let owed = filling ? 0 : MAX_SPEECH_S;   // reserved seconds not yet spent
     // kept only when nothing came before it in this session (the answer must not lean on an earlier one), and
     // never over an answer already in the store: a visitor cannot replace one, approved or waiting to be read
     const keep = key && !history.length && !inStore ? [] : null;
@@ -314,12 +343,12 @@ async function session(socket, request, env) {
       const spoken = await speak(question, env.SPLIT_ANSWERS === "1" ? (pcm) => { opening = render(pcm); } : null, !!kept);
       if (!spoken) {
         if (opening) opening.then((r) => r && r.body && r.body.cancel()).catch(() => {});
-        if (kept) { busy = false; return serveKept(kept); }
+        if (kept) return serveKept(kept);
         return;
       }
       if (!filling) history.push({ q: question, a: spoken.text });   // while filling the store every question is a first question
       send({ type: "said", text: spoken.text, seconds: +spoken.seconds.toFixed(2), ms: Date.now() - t0 });
-      if (!filling) await addSeconds(env, spoken.seconds);
+      if (!filling) { const spare = owed - spoken.seconds; owed = 0; await returnSeconds(env, spare); }
       const whole = await film(spoken, opening, keep);
       send({ type: "done", ms: Date.now() - t0 });
       if (whole && keep) {
@@ -327,21 +356,18 @@ async function session(socket, request, env) {
         if (filling) send({ type: "stored", outcome });   // the preload stops when its share of the store is full
       }
     } finally {
-      busy = false; last = Date.now();
+      if (owed) await returnSeconds(env, owed);   // no answer came, so nothing was filmed
     }
 
     // An answer already on the shelf: no model, no render, no cost, so it does not count against any limit.
     function serveKept(kept) {
-      busy = true;
-      try {
-        if (!filling) history.push({ q: question, a: kept.text });
-        send({ type: "text", delta: kept.text });
-        send({ type: "said", text: kept.text, seconds: kept.seconds, kept: true, ms: Date.now() - t0 });
-        send({ type: "video", mime: "video/mp4", seconds: kept.seconds, kept: true });
-        for (let at = 0; at < kept.video.length && open; at += 65536) send(kept.video.subarray(at, at + 65536));
-        send({ type: "video_end" });
-        send({ type: "done", kept: true, ms: Date.now() - t0 });
-      } finally { busy = false; last = Date.now(); }
+      if (!filling) history.push({ q: question, a: kept.text });
+      send({ type: "text", delta: kept.text });
+      send({ type: "said", text: kept.text, seconds: kept.seconds, kept: true, ms: Date.now() - t0 });
+      send({ type: "video", mime: "video/mp4", seconds: kept.seconds, kept: true });
+      for (let at = 0; at < kept.video.length && open; at += 65536) send(kept.video.subarray(at, at + 65536));
+      send({ type: "video_end" });
+      send({ type: "done", kept: true, ms: Date.now() - t0 });
     }
   }
 
@@ -385,9 +411,13 @@ async function session(socket, request, env) {
     if (!mayUseModel()) throw new Error("the model is not available to visitors");   // every path to the model passes here
     if (boson) return boson;
     const model = env.REALTIME_MODEL || "higgs-realtime-1.5-preview";
-    const resp = await fetch(`${BOSON}/v1/realtime?model=${encodeURIComponent(model)}`, {
-      headers: { Upgrade: "websocket", Authorization: `Bearer ${env.BOSON_API_KEY}`, "Sec-WebSocket-Protocol": "realtime" },
-    });
+    let late;
+    const resp = await Promise.race([
+      fetch(`${BOSON}/v1/realtime?model=${encodeURIComponent(model)}`, {
+        headers: { Upgrade: "websocket", Authorization: `Bearer ${env.BOSON_API_KEY}`, "Sec-WebSocket-Protocol": "realtime" },
+      }),
+      new Promise((_, reject) => { late = setTimeout(() => reject(new Error("realtime did not answer")), CONNECT_MS); }),
+    ]).finally(() => clearTimeout(late));
     const ws = resp.webSocket;
     if (!ws) throw new Error(`realtime refused: ${resp.status}`);
     ws.accept();
@@ -466,7 +496,7 @@ async function session(socket, request, env) {
   async function render(pcm) {
     try {
       const resp = await fetch(`${BOSON}/v1/videos/stream`, {
-        method: "POST",
+        method: "POST", signal: AbortSignal.timeout(int(env.RENDER_MS, RENDER_MS)),   // covers the video as it streams, too
         headers: { Authorization: `Bearer ${env.BOSON_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({ model: "higgs-avatar", size: env.VIDEO_SIZE || "640x640", ref_image: portrait(), input: "data:audio/wav;base64," + base64(wav(pcm)) }),
       });
@@ -474,11 +504,14 @@ async function session(socket, request, env) {
     } catch (_) { return null; }
   }
 
-  /** Pass one render's video on as it arrives, keeping a copy in `keep` if given. False when the visitor has gone. */
+  /** Pass one render's video on as it arrives, keeping a copy in `keep` if given. False when the visitor has gone or
+   *  the render broke off; then the page is told that the face stops here. */
   async function pipe(resp, keep) {
     const reader = resp.body.getReader();
     for (;;) {
-      const { done, value } = await reader.read();
+      let part;
+      try { part = await reader.read(); } catch (_) { send({ type: "video_end", partial: true }); return false; }
+      const { done, value } = part;
       if (done) return true;
       if (!open) { try { await reader.cancel(); } catch (_) {} return false; }
       if (value && value.length) { send(value); if (keep) keep.push(value); }
