@@ -924,9 +924,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       <div class="row">
         <h2 class="kicker" id="bp-h">§4 Books</h2>
         <div class="c-main">
+          <!-- books:preview -->
           <p class="sub-label first">Currently reading</p>
           <ol class="refs">
-<li><span class="ref">[1]</span><span><cite>Dune</cite> <span class="au">Frank Herbert</span></span></li>
+<li><span class="ref">[1]</span><span><cite>Dune Messiah</cite> <span class="au">Frank Herbert</span></span></li>
 </ol>
           <p class="sub-label">Favourites</p>
           <ol class="refs">
@@ -934,6 +935,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 <li><span class="ref">[3]</span><span><cite>The Idiot</cite> <span class="au">Fyodor Dostoevsky</span></span></li>
 <li><span class="ref">[4]</span><span><cite>1984</cite> <span class="au">George Orwell</span></span></li>
 </ol>
+          <!-- /books:preview -->
           <p class="go"><a href="#books" data-liquid="snap">See all →</a></p>
         </div>
         <p class="c-side side-text">Record of my journey through literature.</p>
@@ -1018,21 +1020,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
       </div>
       <aside class="c-side" aria-label="Counts">
         <div class="note counts">
+          <!-- books:counts -->
           <div class="num"><b>1</b><span>currently reading</span></div>
           <div class="num"><b>3</b><span>favourites</span></div>
-          <div class="num"><b>13</b><span>read</span></div>
-          <div class="num"><b>16</b><span>to read</span></div>
+          <div class="num"><b>20</b><span>read</span></div>
+          <div class="num"><b>72</b><span>to read</span></div>
+          <!-- /books:counts -->
         </div>
       </aside>
     </header>
+    <!-- books:lists -->
     <section class="section" aria-labelledby="bv-1">
-      <div class="row">
-        <h2 class="kicker" id="bv-1">B.1 Currently reading</h2>
-        <div class="c-main"><ol class="refs">
-<li><span class="ref">[1]</span><span><cite>Dune</cite> <span class="au">Frank Herbert</span></span></li>
-</ol></div>
-        <div></div>
-      </div>
+      <div class="row"><h2 class="kicker" id="bv-1">B.1 Currently reading</h2><div class="c-main"><ol class="refs">
+<li><span class="ref">[1]</span><span><cite>Dune Messiah</cite> <span class="au">Frank Herbert</span></span></li>
+</ol></div><div></div></div>
     </section>
     <section class="section" aria-labelledby="bv-2">
       <div class="row"><h2 class="kicker" id="bv-2">B.2 Favourites</h2><div class="c-main"><ol class="refs">
@@ -1043,41 +1044,105 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
     </section>
     <section class="section" aria-labelledby="bv-3">
       <div class="row"><h2 class="kicker" id="bv-3">B.3 Read</h2><div class="c-main"><ol class="refs cols">
-<li><span class="ref">[5]</span><span><cite>A Day in the Life of Ivan Denisovich</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
+<li><span class="ref">[5]</span><span><cite>Dune</cite> <span class="au">Frank Herbert</span></span></li>
 <li><span class="ref">[6]</span><span><cite>White Nights</cite> <span class="au">Fyodor Dostoevsky</span></span></li>
-<li><span class="ref">[7]</span><span><cite>The Great Gatsby</cite> <span class="au">F. Scott Fitzgerald</span></span></li>
-<li><span class="ref">[8]</span><span><cite>Animal Farm</cite> <span class="au">George Orwell</span></span></li>
-<li><span class="ref">[9]</span><span><cite>The Emperor of All Maladies</cite> <span class="au">Siddhartha Mukherjee</span></span></li>
-<li><span class="ref">[10]</span><span><cite>The Three-Body Problem</cite> <span class="au">Liu Cixin</span></span></li>
-<li><span class="ref">[11]</span><span><cite>The Dark Forest</cite> <span class="au">Liu Cixin</span></span></li>
-<li><span class="ref">[12]</span><span><cite>Death&#x27;s End</cite> <span class="au">Liu Cixin</span></span></li>
-<li><span class="ref">[13]</span><span><cite>Kokoro</cite> <span class="au">Natsume Sōseki</span></span></li>
-<li><span class="ref">[14]</span><span><cite>The Setting Sun</cite> <span class="au">Osamu Dazai</span></span></li>
-<li><span class="ref">[15]</span><span><cite>No Longer Human</cite> <span class="au">Osamu Dazai</span></span></li>
-<li><span class="ref">[16]</span><span><cite>Norwegian Wood</cite> <span class="au">Haruki Murakami</span></span></li>
-<li><span class="ref">[17]</span><span><cite>Crime and Punishment</cite> <span class="au">Fyodor Dostoevsky</span></span></li>
+<li><span class="ref">[7]</span><span><cite>Animal Farm</cite> <span class="au">George Orwell</span></span></li>
+<li><span class="ref">[8]</span><span><cite>Notes from the Underground</cite> <span class="au">Fyodor Dostoevsky</span></span></li>
+<li><span class="ref">[9]</span><span><cite>Crime and Punishment</cite> <span class="au">Fyodor Dostoevsky</span></span></li>
+<li><span class="ref">[10]</span><span><cite>The Emperor of All Maladies</cite> <span class="au">Siddhartha Mukherjee</span></span></li>
+<li><span class="ref">[11]</span><span><cite>The Great Gatsby</cite> <span class="au">F. Scott Fitzgerald</span></span></li>
+<li><span class="ref">[12]</span><span><cite>The Hobbit</cite> <span class="au">J.R.R. Tolkien</span></span></li>
+<li><span class="ref">[13]</span><span><cite>The Two Towers</cite> <span class="au">J.R.R. Tolkien</span></span></li>
+<li><span class="ref">[14]</span><span><cite>The Return of the King</cite> <span class="au">J.R.R. Tolkien</span></span></li>
+<li><span class="ref">[15]</span><span><cite>The Fellowship of the Ring</cite> <span class="au">J.R.R. Tolkien</span></span></li>
+<li><span class="ref">[16]</span><span><cite>Brave New World</cite> <span class="au">Aldous Huxley</span></span></li>
+<li><span class="ref">[17]</span><span><cite>A Day in the Life of Ivan Denisovich</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
+<li><span class="ref">[18]</span><span><cite>The Three-Body Problem</cite> <span class="au">Liu Cixin</span></span></li>
+<li><span class="ref">[19]</span><span><cite>The Dark Forest</cite> <span class="au">Liu Cixin</span></span></li>
+<li><span class="ref">[20]</span><span><cite>Death&#x27;s End</cite> <span class="au">Liu Cixin</span></span></li>
+<li><span class="ref">[21]</span><span><cite>Kokoro</cite> <span class="au">Natsume Sōseki</span></span></li>
+<li><span class="ref">[22]</span><span><cite>The Setting Sun</cite> <span class="au">Osamu Dazai</span></span></li>
+<li><span class="ref">[23]</span><span><cite>No Longer Human</cite> <span class="au">Osamu Dazai</span></span></li>
+<li><span class="ref">[24]</span><span><cite>Norwegian Wood</cite> <span class="au">Haruki Murakami</span></span></li>
 </ol></div><div></div></div>
     </section>
     <section class="section" aria-labelledby="bv-4">
       <div class="row"><h2 class="kicker" id="bv-4">B.4 To read</h2><div class="c-main"><ol class="refs cols">
-<li><span class="ref">[18]</span><span><cite>Meditations</cite> <span class="au">Marcus Aurelius</span></span></li>
-<li><span class="ref">[19]</span><span><cite>Flatland: A Romance of Many Dimensions</cite> <span class="au">Edwin A. Abbott</span></span></li>
-<li><span class="ref">[20]</span><span><cite>Faust</cite> <span class="au">Johann Wolfgang von Goethe</span></span></li>
-<li><span class="ref">[21]</span><span>The rest of the <cite>Dune</cite> series <span class="au">Frank Herbert</span></span></li>
-<li><span class="ref">[22]</span><span><cite>The Iliad</cite> <span class="au">Homer</span></span></li>
-<li><span class="ref">[23]</span><span><cite>The Metamorphosis</cite> <span class="au">Franz Kafka</span></span></li>
-<li><span class="ref">[24]</span><span><cite>A Song of Ice and Fire</cite> <span class="au">George R.R. Martin</span></span></li>
-<li><span class="ref">[25]</span><span><cite>I Am a Cat</cite> <span class="au">Natsume Sōseki</span></span></li>
-<li><span class="ref">[26]</span><span><cite>Beyond Good and Evil</cite> <span class="au">Friedrich Nietzsche</span></span></li>
-<li><span class="ref">[27]</span><span><cite>The Song of the Cell</cite> <span class="au">Siddhartha Mukherjee</span></span></li>
-<li><span class="ref">[28]</span><span><cite>One Hundred Years of Solitude</cite> <span class="au">Gabriel García Márquez</span></span></li>
-<li><span class="ref">[29]</span><span><cite>The Republic</cite> <span class="au">Plato</span></span></li>
-<li><span class="ref">[30]</span><span><cite>Cancer Ward</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
-<li><span class="ref">[31]</span><span><cite>The Gulag Archipelago</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
-<li><span class="ref">[32]</span><span><cite>War and Peace</cite> <span class="au">Leo Tolstoy</span></span></li>
-<li><span class="ref">[33]</span><span><cite>Lord of the Flies</cite> <span class="au">William Golding</span></span></li>
+<li><span class="ref">[25]</span><span><cite>The Stranger</cite> <span class="au">Albert Camus</span></span></li>
+<li><span class="ref">[26]</span><span><cite>The Invisible Man</cite> <span class="au">H.G. Wells</span></span></li>
+<li><span class="ref">[27]</span><span><cite>Journey to the Center of the Earth</cite> <span class="au">Jules Verne</span></span></li>
+<li><span class="ref">[28]</span><span><cite>War and Peace</cite> <span class="au">Leo Tolstoy</span></span></li>
+<li><span class="ref">[29]</span><span><cite>The Black Swan</cite> <span class="au">Nassim Nicholas Taleb</span></span></li>
+<li><span class="ref">[30]</span><span><cite>Frankenstein</cite> <span class="au">Mary Wollstonecraft Shelley</span></span></li>
+<li><span class="ref">[31]</span><span><cite>The Tempest</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[32]</span><span><cite>Shakespeare&#x27;s Sonnets</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[33]</span><span><cite>Romeo and Juliet</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[34]</span><span><cite>Othello</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[35]</span><span><cite>Macbeth</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[36]</span><span><cite>Hamlet</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[37]</span><span><cite>The Tell-Tale Heart and Other Stories</cite> <span class="au">Edgar Allan Poe</span></span></li>
+<li><span class="ref">[38]</span><span><cite>The Republic</cite> <span class="au">Plato</span></span></li>
+<li><span class="ref">[39]</span><span><cite>Beyond Order: 12 More Rules for Life</cite> <span class="au">Jordan B. Peterson</span></span></li>
+<li><span class="ref">[40]</span><span><cite>12 Rules for Life: An Antidote to Chaos</cite> <span class="au">Jordan B. Peterson</span></span></li>
+<li><span class="ref">[41]</span><span><cite>Twelve Years a Slave</cite> <span class="au">Solomon Northup</span></span></li>
+<li><span class="ref">[42]</span><span><cite>The Complete Essays</cite> <span class="au">Michel de Montaigne</span></span></li>
+<li><span class="ref">[43]</span><span><cite>Paradise Lost</cite> <span class="au">John Milton</span></span></li>
+<li><span class="ref">[44]</span><span><cite>On Liberty</cite> <span class="au">John Stuart Mill</span></span></li>
+<li><span class="ref">[45]</span><span><cite>Moby Dick</cite> <span class="au">Herman Melville</span></span></li>
+<li><span class="ref">[46]</span><span><cite>Fire &amp; Blood</cite> <span class="au">George R.R. Martin</span></span></li>
+<li><span class="ref">[47]</span><span><cite>A Random Walk Down Wall Street</cite> <span class="au">Burton G. Malkiel</span></span></li>
+<li><span class="ref">[48]</span><span><cite>The Shining</cite> <span class="au">Stephen King</span></span></li>
+<li><span class="ref">[49]</span><span><cite>The Metamorphosis</cite> <span class="au">Franz Kafka</span></span></li>
+<li><span class="ref">[50]</span><span><cite>Modern Man in Search of a Soul</cite> <span class="au">C.G. Jung</span></span></li>
+<li><span class="ref">[51]</span><span><cite>The Odyssey</cite> <span class="au">Homer</span></span></li>
+<li><span class="ref">[52]</span><span><cite>The Iliad</cite> <span class="au">Homer</span></span></li>
+<li><span class="ref">[53]</span><span><cite>The Merchant of Venice</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[54]</span><span><cite>A Midsummer Night&#x27;s Dream</cite> <span class="au">William Shakespeare</span></span></li>
+<li><span class="ref">[55]</span><span><cite>The Federalist Papers</cite> <span class="au">Alexander Hamilton</span></span></li>
+<li><span class="ref">[56]</span><span><cite>Faust, Part One</cite> <span class="au">Johann Wolfgang von Goethe</span></span></li>
+<li><span class="ref">[57]</span><span><cite>The Road To Wigan Pier</cite> <span class="au">George Orwell</span></span></li>
+<li><span class="ref">[58]</span><span><cite>The Autobiography of Benjamin Franklin</cite> <span class="au">Benjamin Franklin</span></span></li>
+<li><span class="ref">[59]</span><span><cite>Man&#x27;s Search for Meaning</cite> <span class="au">Viktor E. Frankl</span></span></li>
+<li><span class="ref">[60]</span><span><cite>The Count of Monte Cristo</cite> <span class="au">Alexandre Dumas</span></span></li>
+<li><span class="ref">[61]</span><span><cite>Hard Times</cite> <span class="au">Charles Dickens</span></span></li>
+<li><span class="ref">[62]</span><span><cite>Don Quixote</cite> <span class="au">Miguel de Cervantes Saavedra</span></span></li>
+<li><span class="ref">[63]</span><span><cite>The Adventures of Sherlock Holmes</cite> <span class="au">Arthur Conan Doyle</span></span></li>
+<li><span class="ref">[64]</span><span><cite>Shōgun, Part 1</cite> <span class="au">James Clavell</span></span></li>
+<li><span class="ref">[65]</span><span><cite>Alice&#x27;s Adventures in Wonderland</cite> <span class="au">Lewis Carroll</span></span></li>
+<li><span class="ref">[66]</span><span><cite>Pride and Prejudice</cite> <span class="au">Jane Austen</span></span></li>
+<li><span class="ref">[67]</span><span><cite>Beowulf</cite></span></li>
+<li><span class="ref">[68]</span><span><cite>Anna Karenina</cite> <span class="au">Leo Tolstoy</span></span></li>
+<li><span class="ref">[69]</span><span><cite>The Master and Margarita</cite> <span class="au">Mikhail Bulgakov</span></span></li>
+<li><span class="ref">[70]</span><span><cite>The Art of War</cite> <span class="au">Sun Tzu</span></span></li>
+<li><span class="ref">[71]</span><span><cite>Atlas Shrugged</cite> <span class="au">Ayn Rand</span></span></li>
+<li><span class="ref">[72]</span><span><cite>A Tale of Two Cities</cite> <span class="au">Charles Dickens</span></span></li>
+<li><span class="ref">[73]</span><span><cite>Greenlights</cite> <span class="au">Matthew McConaughey</span></span></li>
+<li><span class="ref">[74]</span><span><cite>The Double Helix</cite> <span class="au">James D. Watson</span></span></li>
+<li><span class="ref">[75]</span><span><cite>One Hundred Years of Solitude</cite> <span class="au">Gabriel García Márquez</span></span></li>
+<li><span class="ref">[76]</span><span><cite>Flatland: A Romance of Many Dimensions</cite> <span class="au">Edwin A. Abbott</span></span></li>
+<li><span class="ref">[77]</span><span><cite>We Who Wrestle with God</cite> <span class="au">Jordan B. Peterson</span></span></li>
+<li><span class="ref">[78]</span><span><cite>Beyond Good and Evil</cite> <span class="au">Friedrich Nietzsche</span></span></li>
+<li><span class="ref">[79]</span><span><cite>Shōgun: Part Two</cite> <span class="au">James Clavell</span></span></li>
+<li><span class="ref">[80]</span><span><cite>The Old Man and the Sea</cite> <span class="au">Ernest Hemingway</span></span></li>
+<li><span class="ref">[81]</span><span><cite>Meditations</cite> <span class="au">Marcus Aurelius</span></span></li>
+<li><span class="ref">[82]</span><span><cite>The Strange Case of Dr. Jekyll and Mr. Hyde</cite> <span class="au">Robert Louis Stevenson</span></span></li>
+<li><span class="ref">[83]</span><span><cite>A Knight of the Seven Kingdoms</cite> <span class="au">George R.R. Martin</span></span></li>
+<li><span class="ref">[84]</span><span><cite>The Song of the Cell</cite> <span class="au">Siddhartha Mukherjee</span></span></li>
+<li><span class="ref">[85]</span><span><cite>Cancer Ward</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
+<li><span class="ref">[86]</span><span><cite>The Gulag Archipelago [Volume 3]</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
+<li><span class="ref">[87]</span><span><cite>The Gulag Archipelago [Volume 2]</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
+<li><span class="ref">[88]</span><span><cite>The Gulag Archipelago [Volume 1]</cite> <span class="au">Aleksandr Solzhenitsyn</span></span></li>
+<li><span class="ref">[89]</span><span><cite>Chapterhouse: Dune</cite> <span class="au">Frank Herbert</span></span></li>
+<li><span class="ref">[90]</span><span><cite>Heretics of Dune</cite> <span class="au">Frank Herbert</span></span></li>
+<li><span class="ref">[91]</span><span><cite>God Emperor of Dune</cite> <span class="au">Frank Herbert</span></span></li>
+<li><span class="ref">[92]</span><span><cite>Children of Dune</cite> <span class="au">Frank Herbert</span></span></li>
+<li><span class="ref">[93]</span><span><cite>The Rise and Fall of the Third Reich</cite> <span class="au">William L. Shirer</span></span></li>
+<li><span class="ref">[94]</span><span><cite>Lord of the Flies</cite> <span class="au">William Golding</span></span></li>
+<li><span class="ref">[95]</span><span><cite>A Song of Ice and Fire</cite> <span class="au">George R.R. Martin</span></span></li>
+<li><span class="ref">[96]</span><span><cite>I Am a Cat</cite> <span class="au">Natsume Sōseki</span></span></li>
 </ol></div><div></div></div>
     </section>
+    <!-- /books:lists -->
   </div>
 
     <footer class="row foot">

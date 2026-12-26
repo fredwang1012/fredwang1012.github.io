@@ -1,0 +1,54 @@
+{
+  "goodreadsUser": "64349649",
+  "shelves": { "current": "currently-reading", "read": "read", "toRead": "to-read" },
+  "liveCopy": "https://fredwang1012.github.io/books.json",
+  "favourites": [
+    { "title": "The Brothers Karamazov", "author": "Fyodor Dostoevsky" },
+    { "title": "The Idiot", "author": "Fyodor Dostoevsky" },
+    { "title": "1984", "author": "George Orwell" }
+  ],
+  "hide": [
+    "Kindle User's Guide",
+    "The Lord of the Rings",
+    "Harry Potter and the Sorcerer's Stone",
+    "Harry Potter and the Chamber of Secrets",
+    "Harry Potter and the Prisoner of Azkaban",
+    "Harry Potter and the Goblet of Fire",
+    "Harry Potter and the Half-Blood Prince",
+    "Harry Potter and the Deathly Hallows",
+    "Harry Potter and the Cursed Child: Parts One and Two",
+    "The Tales of Beedle the Bard",
+    "The Lightning Thief",
+    "The Sea of Monsters",
+    "The Titan's Curse",
+    "The Battle of the Labyrinth",
+    "The Last Olympian",
+    "The Son of Neptune",
+    "The Hunger Games",
+    "Catching Fire",
+    "Mockingjay",
+    "Twilight",
+    "New Moon",
+    "Eclipse"
+  ],
+  "extra": {
+    "read": [
+      { "title": "A Day in the Life of Ivan Denisovich", "author": "Aleksandr Solzhenitsyn" },
+      { "title": "The Three-Body Problem", "author": "Liu Cixin" },
+      { "title": "The Dark Forest", "author": "Liu Cixin" },
+      { "title": "Death's End", "author": "Liu Cixin" },
+      { "title": "Kokoro", "author": "Natsume Sōseki" },
+      { "title": "The Setting Sun", "author": "Osamu Dazai" },
+      { "title": "No Longer Human", "author": "Osamu Dazai" },
+      { "title": "Norwegian Wood", "author": "Haruki Murakami" }
+    ],
+    "toRead": [
+      { "title": "A Song of Ice and Fire", "author": "George R.R. Martin" },
+      { "title": "I Am a Cat", "author": "Natsume Sōseki" }
+    ]
+  },
+  "rename": {
+    "The Hobbit, or There and Back Again": "The Hobbit",
+    "Modern Man in Search of a Soul. Illustrated": "Modern Man in Search of a Soul"
+  }
+}
