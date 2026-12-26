@@ -1,0 +1,395 @@
+{
+  "updated": "2026-12-26T07:50:00.000Z",
+  "current": [
+    {
+      "title": "Dune Messiah",
+      "author": "Frank Herbert"
+    }
+  ],
+  "favourites": [
+    {
+      "title": "The Brothers Karamazov",
+      "author": "Fyodor Dostoevsky"
+    },
+    {
+      "title": "The Idiot",
+      "author": "Fyodor Dostoevsky"
+    },
+    {
+      "title": "1984",
+      "author": "George Orwell"
+    }
+  ],
+  "read": [
+    {
+      "title": "Dune",
+      "author": "Frank Herbert"
+    },
+    {
+      "title": "White Nights",
+      "author": "Fyodor Dostoevsky"
+    },
+    {
+      "title": "Animal Farm",
+      "author": "George Orwell"
+    },
+    {
+      "title": "Notes from the Underground",
+      "author": "Fyodor Dostoevsky"
+    },
+    {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky"
+    },
+    {
+      "title": "The Emperor of All Maladies",
+      "author": "Siddhartha Mukherjee"
+    },
+    {
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald"
+    },
+    {
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien"
+    },
+    {
+      "title": "The Two Towers",
+      "author": "J.R.R. Tolkien"
+    },
+    {
+      "title": "The Return of the King",
+      "author": "J.R.R. Tolkien"
+    },
+    {
+      "title": "The Fellowship of the Ring",
+      "author": "J.R.R. Tolkien"
+    },
+    {
+      "title": "Brave New World",
+      "author": "Aldous Huxley"
+    },
+    {
+      "title": "A Day in the Life of Ivan Denisovich",
+      "author": "Aleksandr Solzhenitsyn"
+    },
+    {
+      "title": "The Three-Body Problem",
+      "author": "Liu Cixin"
+    },
+    {
+      "title": "The Dark Forest",
+      "author": "Liu Cixin"
+    },
+    {
+      "title": "Death's End",
+      "author": "Liu Cixin"
+    },
+    {
+      "title": "Kokoro",
+      "author": "Natsume Sōseki"
+    },
+    {
+      "title": "The Setting Sun",
+      "author": "Osamu Dazai"
+    },
+    {
+      "title": "No Longer Human",
+      "author": "Osamu Dazai"
+    },
+    {
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami"
+    }
+  ],
+  "toRead": [
+    {
+      "title": "The Stranger",
+      "author": "Albert Camus"
+    },
+    {
+      "title": "The Invisible Man",
+      "author": "H.G. Wells"
+    },
+    {
+      "title": "Journey to the Center of the Earth",
+      "author": "Jules Verne"
+    },
+    {
+      "title": "War and Peace",
+      "author": "Leo Tolstoy"
+    },
+    {
+      "title": "The Black Swan",
+      "author": "Nassim Nicholas Taleb"
+    },
+    {
+      "title": "Frankenstein",
+      "author": "Mary Wollstonecraft Shelley"
+    },
+    {
+      "title": "The Tempest",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "Shakespeare's Sonnets",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "Romeo and Juliet",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "Othello",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "Macbeth",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "Hamlet",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "The Tell-Tale Heart and Other Stories",
+      "author": "Edgar Allan Poe"
+    },
+    {
+      "title": "The Republic",
+      "author": "Plato"
+    },
+    {
+      "title": "Beyond Order: 12 More Rules for Life",
+      "author": "Jordan B. Peterson"
+    },
+    {
+      "title": "12 Rules for Life: An Antidote to Chaos",
+      "author": "Jordan B. Peterson"
+    },
+    {
+      "title": "Twelve Years a Slave",
+      "author": "Solomon Northup"
+    },
+    {
+      "title": "The Complete Essays",
+      "author": "Michel de Montaigne"
+    },
+    {
+      "title": "Paradise Lost",
+      "author": "John Milton"
+    },
+    {
+      "title": "On Liberty",
+      "author": "John Stuart Mill"
+    },
+    {
+      "title": "Moby Dick",
+      "author": "Herman Melville"
+    },
+    {
+      "title": "Fire & Blood",
+      "author": "George R.R. Martin"
+    },
+    {
+      "title": "A Random Walk Down Wall Street",
+      "author": "Burton G. Malkiel"
+    },
+    {
+      "title": "The Shining",
+      "author": "Stephen King"
+    },
+    {
+      "title": "The Metamorphosis",
+      "author": "Franz Kafka"
+    },
+    {
+      "title": "Modern Man in Search of a Soul",
+      "author": "C.G. Jung"
+    },
+    {
+      "title": "The Odyssey",
+      "author": "Homer"
+    },
+    {
+      "title": "The Iliad",
+      "author": "Homer"
+    },
+    {
+      "title": "The Merchant of Venice",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "A Midsummer Night's Dream",
+      "author": "William Shakespeare"
+    },
+    {
+      "title": "The Federalist Papers",
+      "author": "Alexander Hamilton"
+    },
+    {
+      "title": "Faust, Part One",
+      "author": "Johann Wolfgang von Goethe"
+    },
+    {
+      "title": "The Road To Wigan Pier",
+      "author": "George Orwell"
+    },
+    {
+      "title": "The Autobiography of Benjamin Franklin",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "title": "Man's Search for Meaning",
+      "author": "Viktor E. Frankl"
+    },
+    {
+      "title": "The Count of Monte Cristo",
+      "author": "Alexandre Dumas"
+    },
+    {
+      "title": "Hard Times",
+      "author": "Charles Dickens"
+    },
+    {
+      "title": "Don Quixote",
+      "author": "Miguel de Cervantes Saavedra"
+    },
+    {
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle"
+    },
+    {
+      "title": "Shōgun, Part 1",
+      "author": "James Clavell"
+    },
+    {
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll"
+    },
+    {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen"
+    },
+    {
+      "title": "Beowulf",
+      "author": ""
+    },
+    {
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy"
+    },
+    {
+      "title": "The Master and Margarita",
+      "author": "Mikhail Bulgakov"
+    },
+    {
+      "title": "The Art of War",
+      "author": "Sun Tzu"
+    },
+    {
+      "title": "Atlas Shrugged",
+      "author": "Ayn Rand"
+    },
+    {
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens"
+    },
+    {
+      "title": "Greenlights",
+      "author": "Matthew McConaughey"
+    },
+    {
+      "title": "The Double Helix",
+      "author": "James D. Watson"
+    },
+    {
+      "title": "One Hundred Years of Solitude",
+      "author": "Gabriel García Márquez"
+    },
+    {
+      "title": "Flatland: A Romance of Many Dimensions",
+      "author": "Edwin A. Abbott"
+    },
+    {
+      "title": "We Who Wrestle with God",
+      "author": "Jordan B. Peterson"
+    },
+    {
+      "title": "Beyond Good and Evil",
+      "author": "Friedrich Nietzsche"
+    },
+    {
+      "title": "Shōgun: Part Two",
+      "author": "James Clavell"
+    },
+    {
+      "title": "The Old Man and the Sea",
+      "author": "Ernest Hemingway"
+    },
+    {
+      "title": "Meditations",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+      "author": "Robert Louis Stevenson"
+    },
+    {
+      "title": "A Knight of the Seven Kingdoms",
+      "author": "George R.R. Martin"
+    },
+    {
+      "title": "The Song of the Cell",
+      "author": "Siddhartha Mukherjee"
+    },
+    {
+      "title": "Cancer Ward",
+      "author": "Aleksandr Solzhenitsyn"
+    },
+    {
+      "title": "The Gulag Archipelago [Volume 3]",
+      "author": "Aleksandr Solzhenitsyn"
+    },
+    {
+      "title": "The Gulag Archipelago [Volume 2]",
+      "author": "Aleksandr Solzhenitsyn"
+    },
+    {
+      "title": "The Gulag Archipelago [Volume 1]",
+      "author": "Aleksandr Solzhenitsyn"
+    },
+    {
+      "title": "Chapterhouse: Dune",
+      "author": "Frank Herbert"
+    },
+    {
+      "title": "Heretics of Dune",
+      "author": "Frank Herbert"
+    },
+    {
+      "title": "God Emperor of Dune",
+      "author": "Frank Herbert"
+    },
+    {
+      "title": "Children of Dune",
+      "author": "Frank Herbert"
+    },
+    {
+      "title": "The Rise and Fall of the Third Reich",
+      "author": "William L. Shirer"
+    },
+    {
+      "title": "Lord of the Flies",
+      "author": "William Golding"
+    },
+    {
+      "title": "A Song of Ice and Fire",
+      "author": "George R.R. Martin"
+    },
+    {
+      "title": "I Am a Cat",
+      "author": "Natsume Sōseki"
+    }
+  ]
+}

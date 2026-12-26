@@ -25,5 +25,12 @@ jobs:
       - name: Test the live answers Worker
         run: node --test "live/test/*.test.mjs"
 
+      - name: Test the Goodreads book lists
+        run: node --test "tools/books/test/*.test.mjs"
+
+      # reads the real shelves and writes nothing; a warning, not a failure, when Goodreads does not answer
+      - name: Read the Goodreads shelves (dry run)
+        run: node tools/books/sync.mjs --dry-run
+
       - name: Test the avatar's question matching
         run: node tools/avatar/test_match.mjs
